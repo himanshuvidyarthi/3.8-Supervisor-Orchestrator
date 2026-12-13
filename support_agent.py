@@ -934,7 +934,7 @@ def classify_node(state: SharedState) -> dict:
     ])
 
     # Layer 1 — normalize
-    raw = response.content.strip().lower().rstrip(".,!?")
+    raw = _extract_text(response.content).strip().lower().rstrip(".,!?")
 
     # Layer 2 — validate
     VALID = {"technical", "billing", "fraud", "general"}
